@@ -1,4 +1,3 @@
-version: '3.8'
 services:
     nginx-gateway:
       image: nginx:alpine
@@ -15,6 +14,8 @@ services:
 
     svc-catalogo:
       build: ./svc-catalogo
+      # Reintenta si PostgreSQL todavia esta iniciando
+      restart: on-failure
       ports:
         - "8091:8091"
       environment:
@@ -30,6 +31,8 @@ services:
 
     svc-prestamos:
       build: ./svc-prestamos
+      # Reintenta si PostgreSQL todavia esta iniciando
+      restart: on-failure
       ports:
         - "8092:8092"
       environment:
@@ -45,6 +48,8 @@ services:
 
     svc-miembros:
       build: ./svc-miembros
+      # Reintenta si PostgreSQL todavia esta iniciando
+      restart: on-failure
       ports:
         - "8093:8093"
       environment:
